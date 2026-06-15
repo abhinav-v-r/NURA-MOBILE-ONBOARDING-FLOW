@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nura — Onboarding Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #1C2333;
+    --bg2: #232D42;
+    --sage: #7BAE8A;
+    --sage-light: #A8C9B2;
+    --lavender: #A89DC4;
+    --amber: #D4A84B;
+    --cream: #F2EDE7;
+    --cream-dim: rgba(242,237,231,0.6);
+    --cream-dimmer: rgba(242,237,231,0.35);
+    --red-soft: #C47A7A;
+    --card: rgba(255,255,255,0.05);
+    --card-border: rgba(255,255,255,0.08);
+  }
+
+  body {
+    background: #0E1422;
+    font-family: 'Inter', sans-serif;
+    color: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px 60px;
+    gap: 0;
+  }
+
+  /* ── Flow label ── */
+  .flow-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .flow-subtitle {
+    font-size: 13px;
+    color: var(--cream-dim);
+    text-align: center;
+    margin-bottom: 48px;
+    max-width: 420px;
+    line-height: 1.6;
+  }
+
+  /* ── Screens grid ── */
+  .screens-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px 24px;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .screen-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cream-dimmer);
+    font-weight: 500;
+  }
+
+  /* ── Phone shell ── */
+  .phone {
+    width: 320px;
+    height: 640px;
+    background: var(--bg);
+    border-radius: 44px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    box-shadow:
+      0 0 0 6px #0E1422,
+      0 0 0 7px rgba(255,255,255,0.06),
+      0 32px 64px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.07);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  /* notch */
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 100px; height: 28px;
+    background: #0E1422;
+    border-radius: 0 0 20px 20px;
+    z-index: 100;
+  }
+
+  .phone-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 44px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Status bar ── */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 38px 24px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cream-dim);
+    flex-shrink: 0;
+  }
+  .status-icons { display: flex; gap: 4px; align-items: center; font-size: 10px; }
+
+  /* ── Shared screen padding ── */
+  .screen-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 24px 28px;
+    overflow: hidden;
+  }
+
+  /* ─────────────────────────────────────────
+     SCREEN 1 — SPLASH / BRAND
+  ───────────────────────────────────────── */
+  .s1-bg {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgba(123,174,138,0.18) 0%, transparent 70%),
+      var(--bg);
+  }
+
+  .s1-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 28px 32px;
+    gap: 0;
+  }
+
+  /* Breath ring */
+  .breath-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 28px;
+  }
+  .breath-ring .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid var(--sage);
+    opacity: 0;
+    animation: breathe 4s ease-in-out infinite;
+  }
+  .breath-ring .r1 { inset: 20px; animation-delay: 0s; }
+  .breath-ring .r2 { inset: 8px;  animation-delay: 0.4s; opacity: 0; }
+  .breath-ring .r3 { inset: 0;    animation-delay: 0.8s; border-color: rgba(123,174,138,0.3); }
+  .breath-ring .core {
+    position: absolute;
+    inset: 36px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--sage) 0%, rgba(123,174,138,0.4) 100%);
+    animation: core-pulse 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%   { opacity: 0; transform: scale(0.92); }
+    40%  { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.08); }
+  }
+  @keyframes core-pulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.8; }
+    50%       { transform: scale(1.05); opacity: 1; }
+  }
+
+  .brand-wordmark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .brand-tagline {
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.55;
+    max-width: 220px;
+    margin-bottom: 36px;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--sage);
+    color: #1C2333;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .btn-ghost {
+    width: 100%;
+    padding: 14px 20px;
+    background: transparent;
+    color: var(--cream-dim);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .btn-amber {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--amber);
+    color: #1C2333;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ── Progress dots ── */
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    padding-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--sage); width: 18px; border-radius: 3px; }
+
+  /* ── Section headings ── */
+  .screen-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+  .screen-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    line-height: 1.25;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .screen-subtext {
+    font-size: 13px;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* ─────────────────────────────────────────
+     SCREEN 2 — TRUST / WHY THIS IS DIFFERENT
+  ───────────────────────────────────────── */
+  .trust-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .trust-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .trust-icon.green  { background: rgba(123,174,138,0.18); }
+  .trust-icon.purple { background: rgba(168,157,196,0.18); }
+  .trust-icon.amber  { background: rgba(212,168,75,0.18); }
+
+  .trust-card-title { font-size: 13px; font-weight: 600; color: var(--cream); margin-bottom: 3px; }
+  .trust-card-body  { font-size: 11.5px; color: var(--cream-dim); line-height: 1.5; }
+
+  /* ─────────────────────────────────────────
+     SCREEN 3 — PRIVACY CONSENT
+  ───────────────────────────────────────── */
+  .privacy-visual {
+    background: rgba(123,174,138,0.08);
+    border: 1px solid rgba(123,174,138,0.2);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .lock-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  .privacy-visual-text {
+    font-size: 12px;
+    color: var(--sage-light);
+    line-height: 1.5;
+  }
+
+  .consent-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .consent-item:last-child { border-bottom: none; }
+  .consent-toggle {
+    width: 38px; height: 22px;
+    background: var(--sage);
+    border-radius: 11px;
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 2px;
+  }
+  .consent-toggle::after {
+    content: '';
+    position: absolute;
+    right: 3px; top: 3px;
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+  }
+  .consent-toggle.off {
+    background: rgba(255,255,255,0.15);
+  }
+  .consent-toggle.off::after { right: auto; left: 3px; }
+
+  .consent-label { font-size: 12.5px; font-weight: 500; color: var(--cream); margin-bottom: 2px; }
+  .consent-desc  { font-size: 11px; color: var(--cream-dim); line-height: 1.5; }
+
+  /* ─────────────────────────────────────────
+     SCREEN 4 — ACCOUNT CREATION
+  ───────────────────────────────────────── */
+  .input-field {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .input-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cream-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .input-group { margin-bottom: 14px; }
+  .input-hint {
+    font-size: 10.5px;
+    color: var(--cream-dimmer);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 11px;
+    color: var(--cream-dimmer);
+  }
+  .or-divider::before, .or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ─────────────────────────────────────────
+     SCREEN 5 — CHECK-IN: MOOD
+  ───────────────────────────────────────── */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .mood-item {
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .mood-item.selected {
+    border-color: var(--sage);
+    background: rgba(123,174,138,0.12);
+  }
+  .mood-emoji { font-size: 22px; margin-bottom: 5px; }
+  .mood-label { font-size: 10.5px; color: var(--cream-dim); font-weight: 500; }
+  .mood-item.selected .mood-label { color: var(--sage-light); }
+
+  /* ─────────────────────────────────────────
+     SCREEN 6 — GOALS SELECTION
+  ───────────────────────────────────────── */
+  .goal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    border-radius: 100px;
+    padding: 9px 14px;
+    margin: 4px;
+    font-size: 12.5px;
+    color: var(--cream-dim);
+    cursor: pointer;
+  }
+  .goal-chip.selected {
+    background: rgba(123,174,138,0.15);
+    border-color: var(--sage);
+    color: var(--sage-light);
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -4px 16px;
+  }
+
+  /* ─────────────────────────────────────────
+     SCREEN 7 — LIFESTYLE CONTEXT
+  ───────────────────────────────────────── */
+  .slider-row {
+    margin-bottom: 18px;
+  }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .slider-name { font-size: 12.5px; font-weight: 500; color: var(--cream); }
+  .slider-val  { font-size: 11px; color: var(--sage); font-weight: 600; }
+  .slider-track {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .slider-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--lavender), var(--sage));
+  }
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--cream-dimmer);
+  }
+  .slider-thumb {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px;
+    background: var(--cream);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  /* ─────────────────────────────────────────
+     SCREEN 8 — AI PERSONALIZATION EXPLANATION
+  ───────────────────────────────────────── */
+  .ai-explain-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .ai-step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(123,174,138,0.15);
+    border: 1px solid rgba(123,174,138,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sage);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ai-step-title { font-size: 13px; font-weight: 600; color: var(--cream); margin-bottom: 3px; }
+  .ai-step-body  { font-size: 11.5px; color: var(--cream-dim); line-height: 1.55; }
+
+  .ai-disclaimer {
+    background: rgba(168,157,196,0.1);
+    border: 1px solid rgba(168,157,196,0.2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 11px;
+    color: var(--cream-dim);
+    line-height: 1.55;
+    margin-top: 4px;
+  }
+  .ai-disclaimer strong { color: var(--lavender); }
+
+  /* ─────────────────────────────────────────
+     SCREEN 9 — NOTIFICATION PREFERENCES
+  ───────────────────────────────────────── */
+  .notif-time-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .time-chip {
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 12px;
+    color: var(--cream-dim);
+    cursor: pointer;
+  }
+  .time-chip.selected {
+    background: rgba(212,168,75,0.15);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .notif-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .notif-toggle-row:last-child { border-bottom: none; }
+  .notif-label-text { font-size: 13px; color: var(--cream); }
+  .notif-label-sub  { font-size: 11px; color: var(--cream-dim); margin-top: 2px; }
+
+  /* ─────────────────────────────────────────
+     SCREEN 10 — WELCOME / HOME PREVIEW
+  ───────────────────────────────────────── */
+  .welcome-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(123,174,138,0.15) 0%, transparent 60%),
+      var(--bg);
+  }
+  .welcome-greeting {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .welcome-date { font-size: 11.5px; color: var(--cream-dim); margin-bottom: 18px; }
+
+  .today-card {
+    background: linear-gradient(135deg, rgba(123,174,138,0.2) 0%, rgba(168,157,196,0.15) 100%);
+    border: 1px solid rgba(123,174,138,0.25);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .today-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; font-weight: 600; }
+  .today-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--cream); margin-bottom: 4px; }
+  .today-desc  { font-size: 11.5px; color: var(--cream-dim); line-height: 1.5; margin-bottom: 12px; }
+  .today-meta  { display: flex; gap: 12px; font-size: 11px; color: var(--sage-light); }
+  .today-meta span::before { margin-right: 4px; }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+  }
+  .qa-icon { font-size: 18px; margin-bottom: 6px; }
+  .qa-title { font-size: 12px; font-weight: 600; color: var(--cream); margin-bottom: 2px; }
+  .qa-sub   { font-size: 10.5px; color: var(--cream-dim); }
+
+  /* ── Nav bar (screen 10) ── */
+  .nav-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 16px 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+  }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; color: var(--cream-dimmer); }
+  .nav-item.active { color: var(--sage); }
+  .nav-icon { font-size: 18px; }
+
+  /* ── Scrollable inner ── */
+  .scroll-inner {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .scroll-inner::-webkit-scrollbar { display: none; }
+
+  /* ── Back arrow ── */
+  .top-nav {
+    display: flex;
+    align-items: center;
+    padding: 8px 0 12px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .back-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--cream-dim);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .step-counter {
+    font-size: 11px;
+    color: var(--cream-dimmer);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .skip-btn {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--cream-dimmer);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--lavender), var(--sage));
+    transition: width 0.4s ease;
+  }
+
+  /* ── Annotation arrows ── */
+  .annotation {
+    font-size: 10.5px;
+    color: var(--lavender);
+    font-style: italic;
+    text-align: center;
+    max-width: 280px;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  /* ── Section break ── */
+  .section-break {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 32px;
+  }
+  .section-break-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+  .section-break-text { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream-dimmer); white-space: nowrap; }
+
+  /* ── Footer ── */
+  .flow-footer {
+    margin-top: 60px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--cream-dimmer);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+  .flow-footer strong { color: var(--sage); font-weight: 600; }
+
+  /* slight color warmth variation per screen */
+  .s-warm { background: linear-gradient(160deg, #1E2840 0%, #1C2333 100%); }
+
+</style>
+</head>
+<body>
+
+<p class="flow-title">Nura — Mobile Onboarding Flow</p>
+<p class="flow-subtitle">Complete 10-screen journey for skeptical adults aged 25–45 seeking privacy-first, AI-personalized mental wellness support</p>
+
+<!-- ════════════════════════════════════════
+     ROW 1 — Screens 1-5
+════════════════════════════════════════ -->
+<div class="screens-row">
+
+  <!-- ── SCREEN 1: SPLASH ── -->
+  <div class="screen-wrap">
+    <div class="phone s1-bg">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="s1-body">
+          <div class="breath-ring">
+            <div class="ring r3"></div>
+            <div class="ring r2"></div>
+            <div class="ring r1"></div>
+            <div class="core"></div>
+          </div>
+          <div class="brand-wordmark">Nura</div>
+          <div class="brand-tagline">A quieter kind of care — guided by you, supported by AI.</div>
+          <div style="width:100%;">
+            <button class="btn-primary">Begin your journey</button>
+            <button class="btn-ghost">I already have an account</button>
+          </div>
+          <div style="margin-top:16px; font-size:10.5px; color:var(--cream-dimmer); line-height:1.6; text-align:center;">
+            No data sold. No ads. Ever.<br>Your privacy is the foundation of this.
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">01 · Splash / Brand</span>
+    <p class="annotation">Breath ring sets the core metaphor:<br>presence, not performance</p>
+  </div>
+
+  <!-- ── SCREEN 2: TRUST FOUNDATION ── -->
+  <div class="screen-wrap">
+    <div class="phone s-warm">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Step 1 of 7</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:14%"></div></div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">Before we begin</div>
+            <div class="screen-headline">This isn't like other wellness apps.</div>
+            <div class="screen-subtext">We know that trust has to be earned, not assumed. Here's what's different about Nura.</div>
+            <div class="trust-card">
+              <div class="trust-icon green">🔒</div>
+              <div>
+                <div class="trust-card-title">Your data stays with you</div>
+                <div class="trust-card-body">Everything you share is encrypted on your device. We never sell, share, or use your data to train models.</div>
+              </div>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon purple">🧠</div>
+              <div>
+                <div class="trust-card-title">AI as a tool, not a therapist</div>
+                <div class="trust-card-body">Nura personalizes exercises — it doesn't diagnose. Think of it as a well-informed practice companion.</div>
+              </div>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon amber">👁</div>
+              <div>
+                <div class="trust-card-title">Full transparency, always</div>
+                <div class="trust-card-body">You can see exactly what Nura knows about you, edit it, or delete everything at any time.</div>
+              </div>
+            </div>
+            <div style="margin-top: 12px;">
+              <button class="btn-primary">This makes sense — continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">02 · Trust Foundation</span>
+    <p class="annotation">Address skepticism directly<br>before asking for anything</p>
+  </div>
+
+  <!-- ── SCREEN 3: PRIVACY CONSENT ── -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Step 2 of 7</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:28%"></div></div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">Your privacy choices</div>
+            <div class="screen-headline">You decide what Nura can use.</div>
+            <div class="privacy-visual">
+              <div class="lock-icon">🛡</div>
+              <div class="privacy-visual-text">All options below are off by default.<br>You're in control — not us.</div>
+            </div>
+            <div class="consent-item">
+              <div>
+                <div class="consent-label">Personalized recommendations</div>
+                <div class="consent-desc">Let Nura learn from your check-ins to suggest exercises that fit you better over time.</div>
+              </div>
+              <div class="consent-toggle" style="flex-shrink:0; margin-left:10px;"></div>
+            </div>
+            <div class="consent-item">
+              <div>
+                <div class="consent-label">Anonymous usage insights</div>
+                <div class="consent-desc">Help us improve Nura by sharing fully anonymised usage patterns. No personal data included.</div>
+              </div>
+              <div class="consent-toggle off" style="flex-shrink:0; margin-left:10px;"></div>
+            </div>
+            <div class="consent-item">
+              <div>
+                <div class="consent-label">Research participation</div>
+                <div class="consent-desc">Opt into occasional voluntary mental health research (always anonymised, always optional).</div>
+              </div>
+              <div class="consent-toggle off" style="flex-shrink:0; margin-left:10px;"></div>
+            </div>
+            <div style="margin-top:14px; font-size:10.5px; color:var(--cream-dimmer); line-height:1.5; margin-bottom:12px;">
+              You can change any of these in Settings at any time.
+            </div>
+            <button class="btn-primary">Save my choices</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">03 · Privacy & Consent</span>
+    <p class="annotation">Off by default — radical<br>transparency builds real trust</p>
+  </div>
+
+  <!-- ── SCREEN 4: ACCOUNT CREATION ── -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Step 3 of 7</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:42%"></div></div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">Create your account</div>
+            <div class="screen-headline">A name only you need to know.</div>
+            <div class="screen-subtext" style="margin-bottom:16px;">You can use any name or pseudonym — this is for your reference only.</div>
+            <div class="input-group">
+              <div class="input-label">What should we call you?</div>
+              <input class="input-field" type="text" placeholder="First name or nickname" style="display:block;">
+              <div class="input-hint">This can be anything. It never leaves your device.</div>
+            </div>
+            <div class="input-group">
+              <div class="input-label">Email address</div>
+              <input class="input-field" type="email" placeholder="you@example.com" style="display:block;">
+              <div class="input-hint">Used only for account recovery. We won't send marketing emails.</div>
+            </div>
+            <div class="input-group">
+              <div class="input-label">Password</div>
+              <input class="input-field" type="password" placeholder="Create a strong password" style="display:block;">
+            </div>
+            <div style="background: rgba(123,174,138,0.08); border:1px solid rgba(123,174,138,0.15); border-radius:10px; padding:10px 12px; font-size:11px; color:var(--cream-dim); line-height:1.5; margin-bottom:14px;">
+              💡 Your password is hashed locally before leaving your device.
+            </div>
+            <button class="btn-primary">Create account</button>
+            <div class="or-divider">or continue with</div>
+            <button class="btn-ghost" style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; margin-bottom:6px;">
+              <span>🍎</span> Apple Sign-In
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">04 · Account Creation</span>
+    <p class="annotation">Pseudonym-first approach lowers<br>the perceived vulnerability of signing up</p>
+  </div>
+
+  <!-- ── SCREEN 5: MOOD CHECK-IN ── -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Step 4 of 7</span>
+            <span class="skip-btn">Skip</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:57%"></div></div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">Right now</div>
+            <div class="screen-headline">How are you honestly feeling today?</div>
+            <div class="screen-subtext">No right answers. This shapes your first session, nothing else.</div>
+            <div class="mood-grid">
+              <div class="mood-item selected">
+                <div class="mood-emoji">😔</div>
+                <div class="mood-label">Low</div>
+              </div>
+              <div class="mood-item">
+                <div class="mood-emoji">😕</div>
+                <div class="mood-label">Unsettled</div>
+              </div>
+              <div class="mood-item">
+                <div class="mood-emoji">😐</div>
+                <div class="mood-label">Neutral</div>
+              </div>
+              <div class="mood-item">
+                <div class="mood-emoji">🤔</div>
+                <div class="mood-label">Thoughtful</div>
+              </div>
+              <div class="mood-item">
+                <div class="mood-emoji">🙂</div>
+                <div class="mood-label">Okay</div>
+              </div>
+              <div class="mood-item">
+                <div class="mood-emoji">😌</div>
+                <div class="mood-label">Calm</div>
+              </div>
+            </div>
+            <div style="background: rgba(196,122,122,0.1); border:1px solid rgba(196,122,122,0.2); border-radius:12px; padding:11px 14px; font-size:11.5px; color:var(--cream-dim); line-height:1.55; margin-bottom:14px;">
+              <strong style="color:var(--red-soft);">Feeling in crisis?</strong> Nura is not a crisis service. Please reach out to a support line in your region. <span style="color:var(--sage); text-decoration:underline;">Find help now</span>
+            </div>
+            <button class="btn-primary">This is where I am</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">05 · Mood Check-In</span>
+    <p class="annotation">Crisis resource prominently placed<br>from the very first interaction</p>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION BREAK
+════════════════════════════════════════ -->
+<div class="section-break">
+  <div class="section-break-line"></div>
+  <div class="section-break-text">Personalisation + Home Preview</div>
+  <div class="section-break-line"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ROW 2 — Screens 6-10
+════════════════════════════════════════ -->
+<div class="screens-row">
+
+  <!-- ── SCREEN 6: GOALS ── -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Step 5 of 7</span>
+            <span class="skip-btn">Skip</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:71%"></div></div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">What matters to you</div>
+            <div class="screen-headline">What are you hoping to work on?</div>
+            <div class="screen-subtext">Choose as many as feel right. You can update these any time.</div>
+            <div class="chips-wrap">
+              <div class="goal-chip selected">😮‍💨 Stress & overwhelm</div>
+              <div class="goal-chip">😴 Better sleep</div>
+              <div class="goal-chip selected">🧘 Anxiety</div>
+              <div class="goal-chip">💭 Overthinking</div>
+              <div class="goal-chip">🤝 Relationships</div>
+              <div class="goal-chip">😞 Low mood</div>
+              <div class="goal-chip">🎯 Focus</div>
+              <div class="goal-chip">🪞 Self-worth</div>
+              <div class="goal-chip">😤 Anger</div>
+              <div class="goal-chip">💪 Resilience</div>
+              <div class="goal-chip">+ Add your own</div>
+            </div>
+            <div style="background: rgba(168,157,196,0.1); border:1px solid rgba(168,157,196,0.15); border-radius:12px; padding:11px 14px; font-size:11.5px; color:var(--cream-dim); line-height:1.55; margin-bottom:14px;">
+              🔒 These stay on your device and are used only to personalise your exercises.
+            </div>
+            <button class="btn-primary">These look right</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">06 · Goals Selection</span>
+    <p class="annotation">Open language ("hoping to work on")<br>vs clinical framing ("symptoms")</p>
+  </div>
+
+  <!-- ── SCREEN 7: LIFESTYLE CONTEXT ── -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Step 6 of 7</span>
+            <span class="skip-btn">Skip</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:85%"></div></div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">Your context</div>
+            <div class="screen-headline">Help Nura fit your life, not the other way round.</div>
+            <div class="screen-subtext" style="margin-bottom:18px;">These sliders shape the length and style of your exercises.</div>
+            <div class="slider-row">
+              <div class="slider-top">
+                <span class="slider-name">Time available daily</span>
+                <span class="slider-val">10 min</span>
+              </div>
+              <div class="slider-track">
+                <div class="slider-fill" style="width:30%"></div>
+                <div class="slider-thumb" style="left:calc(30% - 8px)"></div>
+              </div>
+              <div class="slider-labels"><span>5 min</span><span>30 min</span></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-top">
+                <span class="slider-name">Preferred pace</span>
+                <span class="slider-val">Gentle</span>
+              </div>
+              <div class="slider-track">
+                <div class="slider-fill" style="width:25%"></div>
+                <div class="slider-thumb" style="left:calc(25% - 8px)"></div>
+              </div>
+              <div class="slider-labels"><span>Gentle</span><span>Intensive</span></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-top">
+                <span class="slider-name">Experience with mindfulness</span>
+                <span class="slider-val">Beginner</span>
+              </div>
+              <div class="slider-track">
+                <div class="slider-fill" style="width:15%"></div>
+                <div class="slider-thumb" style="left:calc(15% - 8px)"></div>
+              </div>
+              <div class="slider-labels"><span>None</span><span>Daily practice</span></div>
+            </div>
+            <div style="margin-top:6px; font-size:10.5px; color:var(--cream-dimmer); line-height:1.5; margin-bottom:14px;">
+              Nura adjusts these automatically as it learns what works for you.
+            </div>
+            <button class="btn-primary">Looks right</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">07 · Lifestyle Context</span>
+    <p class="annotation">Sliders > questionnaires: faster,<br>lower cognitive load, still precise</p>
+  </div>
+
+  <!-- ── SCREEN 8: AI EXPLANATION ── -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Step 7 of 7</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">How the AI works</div>
+            <div class="screen-headline">Transparent about what's happening behind the scenes.</div>
+            <div class="screen-subtext" style="margin-bottom:16px;">Nura uses AI in three specific ways — and only these ways.</div>
+            <div class="ai-explain-row">
+              <div class="ai-step-num">1</div>
+              <div>
+                <div class="ai-step-title">Matching exercises to your mood</div>
+                <div class="ai-step-body">When you check in, Nura picks from a library of evidence-based techniques most likely to help you right now.</div>
+              </div>
+            </div>
+            <div class="ai-explain-row">
+              <div class="ai-step-num">2</div>
+              <div>
+                <div class="ai-step-title">Learning what actually works for you</div>
+                <div class="ai-step-body">Over time, Nura notices which exercises you complete, skip, or find helpful — and adjusts quietly.</div>
+              </div>
+            </div>
+            <div class="ai-explain-row">
+              <div class="ai-step-num">3</div>
+              <div>
+                <div class="ai-step-title">Timing suggestions around your life</div>
+                <div class="ai-step-body">Nura learns your natural rhythms and nudges you at moments that tend to be useful — never intrusive.</div>
+              </div>
+            </div>
+            <div class="ai-disclaimer">
+              <strong>What Nura's AI does not do:</strong> diagnose, interpret your thoughts, generate reports about you, or share anything with third parties. You can audit everything in Settings → My Data.
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn-amber">I understand — take me in</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">08 · AI Transparency</span>
+    <p class="annotation">Explicit "what AI does NOT do" list<br>directly addresses tech skeptics</p>
+  </div>
+
+  <!-- ── SCREEN 9: NOTIFICATIONS ── -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body">
+          <div class="top-nav">
+            <div class="back-btn">←</div>
+            <span class="step-counter">Almost there</span>
+            <span class="skip-btn">Skip</span>
+          </div>
+          <div class="scroll-inner">
+            <div class="screen-eyebrow">On your terms</div>
+            <div class="screen-headline">When would you like a gentle nudge?</div>
+            <div class="screen-subtext" style="margin-bottom:14px;">Pick the times that feel natural. You can change or remove these any time.</div>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--cream-dimmer); font-weight:600; margin-bottom:8px;">Preferred times</div>
+            <div class="notif-time-row">
+              <div class="time-chip">Early morning<br><span style="font-size:10px;color:var(--cream-dimmer);">6–8 AM</span></div>
+              <div class="time-chip selected">Mid-morning<br><span style="font-size:10px;">9–11 AM</span></div>
+              <div class="time-chip">Lunchtime<br><span style="font-size:10px;color:var(--cream-dimmer);">12–1 PM</span></div>
+              <div class="time-chip">Evening<br><span style="font-size:10px;color:var(--cream-dimmer);">7–9 PM</span></div>
+            </div>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--cream-dimmer); font-weight:600; margin-bottom:4px; margin-top:4px;">What to notify you about</div>
+            <div class="notif-toggle-row">
+              <div>
+                <div class="notif-label-text">Daily practice reminder</div>
+                <div class="notif-label-sub">A single, quiet nudge once a day</div>
+              </div>
+              <div class="consent-toggle" style="flex-shrink:0;"></div>
+            </div>
+            <div class="notif-toggle-row">
+              <div>
+                <div class="notif-label-text">Weekly reflection summary</div>
+                <div class="notif-label-sub">Your patterns from the past 7 days</div>
+              </div>
+              <div class="consent-toggle off" style="flex-shrink:0;"></div>
+            </div>
+            <div class="notif-toggle-row">
+              <div>
+                <div class="notif-label-text">New exercise suggestions</div>
+                <div class="notif-label-sub">When Nura finds something new to try</div>
+              </div>
+              <div class="consent-toggle off" style="flex-shrink:0;"></div>
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn-primary">Set my preferences</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">09 · Notification Preferences</span>
+    <p class="annotation">Off by default again — opt-in culture<br>reinforces the trust promise</p>
+  </div>
+
+  <!-- ── SCREEN 10: HOME / WELCOME ── -->
+  <div class="screen-wrap">
+    <div class="phone welcome-bg">
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">▲▲▲ ⬜ 100%</div>
+        </div>
+        <div class="screen-body" style="padding-bottom:0;">
+          <div style="padding-bottom:12px; flex-shrink:0;">
+            <div style="font-size:11px; color:var(--sage); font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Welcome, Alex</div>
+            <div class="welcome-greeting">Monday morning.<br>Let's start gently.</div>
+            <div class="welcome-date">15 June · Your first session</div>
+          </div>
+          <div class="scroll-inner">
+            <div class="today-card">
+              <div class="today-label">✦ Suggested for now</div>
+              <div class="today-title">5-4-3-2-1 Grounding</div>
+              <div class="today-desc">A sensory grounding exercise for moments of low mood or anxiety. No experience needed.</div>
+              <div class="today-meta">
+                <span>⏱ 6 min</span>
+                <span>🎧 Guided audio</span>
+                <span>📖 CBT-based</span>
+              </div>
+            </div>
+            <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream-dimmer); font-weight:600; margin-bottom:8px;">Quick actions</div>
+            <div class="quick-actions">
+              <div class="qa-card">
+                <div class="qa-icon">📓</div>
+                <div class="qa-title">Journal</div>
+                <div class="qa-sub">Unstructured writing space</div>
+              </div>
+              <div class="qa-card">
+                <div class="qa-icon">😌</div>
+                <div class="qa-title">Breathe</div>
+                <div class="qa-sub">1-min breathing reset</div>
+              </div>
+              <div class="qa-card">
+                <div class="qa-icon">📚</div>
+                <div class="qa-title">Explore</div>
+                <div class="qa-sub">Browse all exercises</div>
+              </div>
+              <div class="qa-card">
+                <div class="qa-icon">🗓</div>
+                <div class="qa-title">My Week</div>
+                <div class="qa-sub">Patterns & reflections</div>
+              </div>
+            </div>
+            <div style="height:8px;"></div>
+          </div>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            Home
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">🧘</div>
+            Practice
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">📓</div>
+            Journal
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">👤</div>
+            Profile
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="screen-label">10 · Home / Welcome State</span>
+    <p class="annotation">First suggestion is immediate, low-effort,<br>and grounded in what they told us</p>
+  </div>
+
+</div>
+
+<!-- Design notes footer -->
+<div class="flow-footer">
+  <strong>Design principles applied:</strong> Trust-first sequencing · Privacy defaults to off · No gamification language · Pseudonym-first identity · Immediate AI transparency · Crisis safety net on first check-in · Breath ring as persistent calm metaphor · "Gentle nudge" framing throughout · First home screen delivers value within 30 seconds of completion.
+  <br><br>
+  Typography: <strong>DM Serif Display</strong> (headlines — warm, human, anti-tech) + <strong>Inter</strong> (body — legible, calm).
+  Palette: Deep slate <strong>#1C2333</strong> · Sage <strong>#7BAE8A</strong> · Lavender <strong>#A89DC4</strong> · Amber <strong>#D4A84B</strong> · Cream <strong>#F2EDE7</strong>.
+</div>
+
+</body>
+</html>
